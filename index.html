@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biomechanics CoM Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <main class="canvas-area" id="canvasArea">
+        <div class="upload-overlay" id="uploadOverlay">
+            <label class="upload-box" for="fileInput">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span class="upload-title">Upload Photo</span>
+                <span class="upload-hint">Drop image here or click to browse</span>
+            </label>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+        <canvas id="canvas"></canvas>
+        <div class="canvas-toolbar" id="canvasToolbar">
+            <button id="zoomInBtn" title="Zoom In">+</button>
+            <span id="zoomLabel">100%</span>
+            <button id="zoomOutBtn" title="Zoom Out">&minus;</button>
+            <span class="tb-sep"></span>
+            <button id="fitBtn" title="Fit to View">Fit</button>
+        </div>
+        <div class="coord-display" id="coordDisplay">
+            <span id="imgSize"></span>
+            <span id="mouseCoords">x: &mdash; &ensp; y: &mdash;</span>
+        </div>
+    </main>
+
+    <aside class="panel">
+        <div class="panel-scroll">
+            <header class="panel-header">
+                <h1>CoM Calculator</h1>
+                <span class="subtitle">BME5125 Assignment 1</span>
+            </header>
+
+            <div class="section">
+                <div class="gender-toggle" id="genderToggle">
+                    <button class="gender-btn active" data-gender="male">Male</button>
+                    <button class="gender-btn" data-gender="female">Female</button>
+                </div>
+            </div>
+
+            <div class="section guide-section" id="guideSection">
+                <div class="guide-header">
+                    <span class="guide-badge" id="guideBadge">&mdash;</span>
+                    <span class="guide-name" id="guideName">Upload a photo to start</span>
+                </div>
+                <p class="guide-desc" id="guideDesc">Select an image of yourself performing a physical activity.</p>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Landmarks <span class="count" id="landmarkCount">(0/20)</span></h2>
+                <ul class="landmark-list" id="landmarkList"></ul>
+            </div>
+
+            <div class="section actions-section">
+                <button class="btn btn-outline" id="undoBtn" disabled>Undo</button>
+                <button class="btn btn-outline" id="resetBtn" disabled>Reset</button>
+                <button class="btn btn-outline" id="newImageBtn">New Image</button>
+                <button class="btn btn-primary" id="exportCsvBtn" disabled>Export CSV</button>
+                <button class="btn btn-primary" id="saveImgBtn" disabled>Save Image</button>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Segment Data</h2>
+                <div class="table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Segment</th>
+                                <th>Definition</th>
+                                <th class="th-editable">Mass Ratio</th>
+                                <th class="th-editable">CoM Ratio</th>
+                                <th>Start X</th>
+                                <th>Start Y</th>
+                                <th>End X</th>
+                                <th>End Y</th>
+                                <th class="th-result">CoM X</th>
+                                <th class="th-result">CoM Y</th>
+                                <th class="th-result">Moment X</th>
+                                <th class="th-result">Moment Y</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBody"></tbody>
+                        <tfoot id="dataFoot"></tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
